@@ -24,7 +24,7 @@ export default function Accounting() {
   const totalSales = sales.reduce((s,r)=>s+Number(r.amount),0);
   const totalExpenses = expenses.reduce((s,r)=>s+Number(r.amount),0);
   const collected = sales.reduce((s,r)=>s+Number(r.received||0),0)+collections.reduce((s,r)=>s+Number(r.amount),0);
-  const pending = sales.reduce((s,r)=>s+Math.max(0,Number(r.amount)-Number(r.received||0)),0);
+  const pending = Math.max(0, sales.reduce((s,r)=>s+Number(r.amount)-Number(r.received||0),0)-collections.reduce((s,r)=>s+Number(r.amount),0));
   const net = totalSales-totalExpenses;
   const filtered = monthRows.filter(r=>(tab==="Ledger"||tab==="Overview"||tab==="Sales"&&r.type==="sale"||tab==="Expenses"&&r.type==="expense") && JSON.stringify(r).toLowerCase().includes(search.toLowerCase()));
   const openForm = type => { setKind(type); setForm({date:today(),description:"",customer:"",category:categories[0],amount:"",received:"",mode:"UPI",note:""}); setShow(true); };
